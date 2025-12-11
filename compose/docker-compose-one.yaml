@@ -5,7 +5,7 @@ services:
     container_name: mydb
     image: mysql
     environment:
-      MYSQL_ROOT_PASSWORD: shivakumar
+      MYSQL_ROOT_PASSWORD: shivakumar1
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
       interval: 10s
@@ -21,7 +21,7 @@ services:
     environment:
       MYSQL_HOST: "jdbc:mysql://mydb:3306/datastore?createDatabaseIfNotExist=true"
       MYSQL_USERNAME: root
-      MYSQL_PASSWORD: shivakumar
+      MYSQL_PASSWORD: shivakumar1
     links:
       - mydb
     depends_on:
@@ -32,7 +32,7 @@ services:
   fe-app:
     container_name: fe-app
     build:
-      context: /Users/shivakumar/Documents/app_projects/python_projects/DataStoreFront/
+      context: /../../../DataStoreFront/DataStoreFront
       dockerfile: Dockerfile-frontend
     environment:
       API_URL: http://be-app:8084
